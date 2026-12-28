@@ -107,6 +107,45 @@
   form.addEventListener('submit', function (e) { e.preventDefault(); refresh(); window.open(waSend.href, '_blank'); });
   refresh();
 
+  /* Carrusel del hero: imagen + dato profesional, cambio suave */
+  var heroCar = document.getElementById('heroCarousel');
+  if (heroCar) {
+    var slides = heroCar.querySelectorAll('.hc-slide');
+    var hcDots = heroCar.querySelectorAll('.hc-dot');
+    var hcCounter = document.getElementById('hcCounter');
+    var hIdx = 0, hTimer = null, hStartX = null;
+    var hReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function hGo(i) {
+      hIdx = ((i % slides.length) + slides.length) % slides.length;
+      slides.forEach(function (s, si) { s.classList.toggle('active', si === hIdx); });
+      hcDots.forEach(function (d, di) { d.classList.toggle('active', di === hIdx); });
+      if (hcCounter) hcCounter.textContent = (hIdx + 1) + ' / ' + slides.length;
+    }
+    function hStart() { if (!hReduced && !hTimer) hTimer = setInterval(function () { hGo(hIdx + 1); }, 6000); }
+    function hStop() { if (hTimer) { clearInterval(hTimer); hTimer = null; } }
+    function hManual(i) { hGo(i); hStop(); hStart(); }
+    document.getElementById('hcPrev').addEventListener('click', function () { hManual(hIdx - 1); });
+    document.getElementById('hcNext').addEventListener('click', function () { hManual(hIdx + 1); });
+    hcDots.forEach(function (d) { d.addEventListener('click', function () { hManual(parseInt(d.getAttribute('data-slide'), 10)); }); });
+    heroCar.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); hManual(hIdx - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); hManual(hIdx + 1); }
+    });
+    heroCar.addEventListener('mouseenter', hStop);
+    heroCar.addEventListener('mouseleave', hStart);
+    heroCar.addEventListener('focusin', hStop);
+    heroCar.addEventListener('focusout', hStart);
+    heroCar.addEventListener('pointerdown', function (e) { hStartX = e.clientX; hStop(); });
+    heroCar.addEventListener('pointerup', function (e) {
+      if (hStartX === null) return;
+      var dx = e.clientX - hStartX;
+      if (Math.abs(dx) > 40) hGo(hIdx + (dx < 0 ? 1 : -1));
+      hStartX = null; hStart();
+    });
+    document.addEventListener('visibilitychange', function () { document.hidden ? hStop() : hStart(); });
+    hGo(0); hStart();
+  }
+
   /* Lightbox de fotos */
   var lightbox = document.getElementById('lightbox');
   if (lightbox) {
