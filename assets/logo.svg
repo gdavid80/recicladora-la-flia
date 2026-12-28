@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="La Flia Recicladora Salta">
+  <defs>
+    <path id="arc-top" d="M 60,200 A 140,140 0 0 1 340,200"/>
+    <path id="arc-bottom" d="M 36,200 A 164,164 0 0 0 364,200"/>
+  </defs>
+  <circle cx="200" cy="200" r="195" fill="#f6f7df"/>
+  <circle cx="200" cy="200" r="190" fill="none" stroke="#6ea84f" stroke-width="9"/>
+  <circle cx="200" cy="200" r="110" fill="none" stroke="#1e4d2e" stroke-width="4"/>
+  <text font-family="Georgia,'Times New Roman',serif" font-size="47" font-weight="700" fill="#1e4d2e" letter-spacing="5">
+    <textPath href="#arc-top" startOffset="50%" text-anchor="middle">LA FLIA</textPath>
+  </text>
+  <text font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" fill="#1e4d2e" letter-spacing="3">
+    <textPath href="#arc-bottom" startOffset="50%" text-anchor="middle">RECICLADORA • SALTA</textPath>
+  </text>
+  <g fill="none" stroke="#6ea84f" stroke-width="16" stroke-linecap="round">
+    <path d="M200 122 a78 78 0 0 1 64 36"/>
+    <path d="M264 268 a78 78 0 0 1 -62 32"/>
+    <path d="M124 230 a78 78 0 0 1 4 -70"/>
+  </g>
+  <g fill="#6ea84f">
+    <path d="M248 130 l28 26 l-38 5 z"/>
+    <path d="M214 294 l-7 36 l-26 -24 z"/>
+    <path d="M104 230 l-26 -22 l36 -4 z"/>
+  </g>
+  <circle cx="200" cy="200" r="53" fill="#eef3cf" stroke="#1e4d2e" stroke-width="3"/>
+  <path d="M170 174 q17 -13 32 -4 q-6 13 -19 13 q-13 0 -13 -9z" fill="#7ab35b"/>
+  <path d="M203 197 q21 -8 29 8 q-4 17 -21 15 q-15 -2 -8 -23z" fill="#7ab35b"/>
+  <path d="M162 209 q11 4 11 15 q-9 8 -19 0 q0 -13 8 -15z" fill="#7ab35b"/>
+  <path d="M180 229 q15 7 26 2 q-6 13 -21 9 q-9 -3 -5 -11z" fill="#7ab35b"/>
+</svg>
