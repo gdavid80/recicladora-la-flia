@@ -107,6 +107,47 @@
   form.addEventListener('submit', function (e) { e.preventDefault(); refresh(); window.open(waSend.href, '_blank'); });
   refresh();
 
+  /* Carrusel de fotos */
+  var carousel = document.getElementById('carousel');
+  if (carousel) {
+    var track = document.getElementById('carouselTrack');
+    var viewport = document.getElementById('carouselViewport');
+    var dots = carousel.querySelectorAll('.car-dot');
+    var counter = document.getElementById('carCounter');
+    var total = track.children.length;
+    var idx = 0, timer = null, startX = null;
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function go(i) {
+      idx = ((i % total) + total) % total;
+      track.style.transform = 'translateX(-' + (idx * 100) + '%)';
+      dots.forEach(function (d, di) { d.classList.toggle('active', di === idx); });
+      if (counter) counter.textContent = (idx + 1) + ' / ' + total;
+    }
+    function startAuto() { if (!reduced && !timer) timer = setInterval(function () { go(idx + 1); }, 5000); }
+    function stopAuto() { if (timer) { clearInterval(timer); timer = null; } }
+    function manual(i) { go(i); stopAuto(); startAuto(); }
+    document.getElementById('carPrev').addEventListener('click', function () { manual(idx - 1); });
+    document.getElementById('carNext').addEventListener('click', function () { manual(idx + 1); });
+    dots.forEach(function (d) { d.addEventListener('click', function () { manual(parseInt(d.getAttribute('data-slide'), 10)); }); });
+    viewport.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); manual(idx - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); manual(idx + 1); }
+    });
+    carousel.addEventListener('mouseenter', stopAuto);
+    carousel.addEventListener('mouseleave', startAuto);
+    carousel.addEventListener('focusin', stopAuto);
+    carousel.addEventListener('focusout', startAuto);
+    viewport.addEventListener('pointerdown', function (e) { startX = e.clientX; stopAuto(); });
+    viewport.addEventListener('pointerup', function (e) {
+      if (startX === null) return;
+      var dx = e.clientX - startX;
+      if (Math.abs(dx) > 40) go(idx + (dx < 0 ? 1 : -1));
+      startX = null; startAuto();
+    });
+    document.addEventListener('visibilitychange', function () { document.hidden ? stopAuto() : startAuto(); });
+    go(0); startAuto();
+  }
+
   /* Lightbox de fotos */
   var lightbox = document.getElementById('lightbox');
   if (lightbox) {
